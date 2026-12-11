@@ -2,63 +2,55 @@ import React from 'react';
 
 const STANDARDS = [
   {
-    index: '01.',
+    index: '01',
     title: 'Precision Glass Dropper',
-    body: 'Every 30 ml (1.01 fl. oz.) bottle ships with a calibrated glass pipette for clean, controlled dosing—zero waste and hygienic daily application.',
+    body: 'Each 30 ml bottle uses a calibrated glass pipette for clean, controlled dosing with zero waste.',
   },
   {
-    index: '02.',
+    index: '02',
     title: 'Paraben-Free & Unscented',
-    body: 'Formulated without added fragrance or parabens so active ingredients absorb cleanly across normal, oily, dry, combination, and sensitive skin.',
+    body: 'Formulated without added fragrance or parabens for daily compatibility across all skin types.',
   },
   {
-    index: '03.',
-    title: 'Everyday Clinical Access',
-    body: 'Thoughtfully engineered single-priority actives made accessible for consistent morning and evening routines without unnecessary markups.',
+    index: '03',
+    title: 'Single-Priority Actives',
+    body: 'Focused formulations built around targeted actives for pigmentation, dark spots, and pore balance.',
   },
   {
-    index: '04.',
-    title: 'Crafted in India',
-    body: 'Manufactured at Pragueinternational (Delhi Mayapuri) and packed by Hua Beauty Care with verified ASIN traceability on Amazon India.',
+    index: '04',
+    title: 'Manufactured in India',
+    body: 'Produced at Pragueinternational (Delhi Mayapuri) and packed by Hua Beauty Care with ASIN traceability.',
   },
 ];
 
 export const BrandStandards: React.FC = () => {
   return (
-    <section id="standards" className="py-16 md:py-24 border-b border-zinc-900/8">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="text-xs font-medium text-zinc-500 mb-2">Formulation Standards</p>
-            <h2
-              className="font-editorial text-3xl sm:text-4xl font-medium tracking-tight text-zinc-900 mb-4"
-              style={{ textWrap: 'balance' }}
-            >
-              Clinical clarity without the markup.
-            </h2>
-            <p className="text-sm leading-relaxed text-zinc-600">
-              Each Hua Beauty Care serum focuses on one clear dermatological priority—whether
-              brightening stubborn pigmentation or refining enlarged pores—without fillers or
-              synthetic scent.
-            </p>
-          </div>
+    <section id="standards" className="py-16 md:py-24 bg-white">
+      <div className="max-w-[1040px] mx-auto px-6">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-medium text-[#6E6E73] mb-2">Formulation Standards</p>
+          <h2
+            className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1D1D1F] mb-3"
+            style={{ textWrap: 'balance' }}
+          >
+            Designed for clarity. Built for everyday use.
+          </h2>
+          <p className="text-base leading-relaxed text-[#6E6E73]">
+            Every bottle pairs one clear dermatological focus with lightweight, fast-absorbing
+            liquid texture.
+          </p>
+        </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {STANDARDS.map((item) => (
-              <div
-                key={item.index}
-                className="bg-white border border-zinc-900/8 rounded-xl p-6"
-              >
-                <span className="font-mono text-xs tabular-nums text-zinc-500">
-                  {item.index}
-                </span>
-                <h3 className="text-base font-semibold text-zinc-900 mt-2 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-zinc-600">{item.body}</p>
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {STANDARDS.map((item) => (
+            <div key={item.index} className="bg-[#F5F5F7] rounded-[18px] p-6">
+              <span className="font-mono text-xs tabular-nums text-[#6E6E73]">{item.index}</span>
+              <h3 className="text-base font-semibold text-[#1D1D1F] mt-2 mb-2 tracking-[-0.01em]">
+                {item.title}
+              </h3>
+              <p className="text-xs leading-relaxed text-[#6E6E73]">{item.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

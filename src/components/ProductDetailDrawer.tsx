@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { SERUMS, SerumProduct } from '../data/serums';
 
 interface ProductDetailDrawerProps {
@@ -39,40 +39,33 @@ export const ProductDetailDrawer: React.FC<ProductDetailDrawerProps> = ({
       aria-modal="true"
       aria-labelledby="drawer-product-title"
     >
-      {/* Backdrop */}
+      {/* Frosted Backdrop */}
       <div
-        className="fixed inset-0 bg-zinc-950/40 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-black/30 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Drawer Panel */}
-      <div className="relative z-10 w-full max-w-xl bg-[#FAF9F7] h-full flex flex-col border-l border-zinc-900/10 shadow-2xl overflow-hidden">
-        {/* Top Drawer Bar */}
-        <div className="px-6 py-4 bg-white border-b border-zinc-900/8 flex items-center justify-between gap-4 shrink-0">
-          <div className="flex items-center gap-2 text-xs text-zinc-500 min-w-0">
-            <span
-              className="w-3 h-1 rounded-xs shrink-0"
-              style={{ backgroundColor: serum.bandColor }}
-              aria-hidden="true"
-            />
-            <span className="font-mono tabular-nums truncate">
-              {serum.code} · ASIN {serum.asin}
-            </span>
-          </div>
+      {/* Apple-Style Spec Sheet Drawer */}
+      <div className="relative z-10 w-full max-w-lg bg-white h-full flex flex-col border-l border-black/10 shadow-2xl overflow-hidden">
+        {/* Top Bar */}
+        <div className="px-6 py-3.5 bg-white/90 backdrop-blur-xl border-b border-black/8 flex items-center justify-between gap-4 shrink-0">
+          <span className="font-mono text-xs tabular-nums text-[#6E6E73]">
+            {serum.code} · ASIN {serum.asin}
+          </span>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close product details"
-            className="p-2 -mr-2 text-zinc-500 hover:text-zinc-900 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900"
+            className="p-1.5 -mr-1.5 text-[#6E6E73] hover:text-[#1D1D1F] bg-[#F5F5F7] rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0071E3]"
           >
-            <X className="w-5 h-5" aria-hidden="true" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Serum Quick Switcher */}
-        <div className="px-6 py-2.5 bg-[#F3F1ED] border-b border-zinc-900/8 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        {/* Switcher Pills */}
+        <div className="px-6 py-2.5 bg-[#F5F5F7] border-b border-black/6 flex items-center gap-1.5 overflow-x-auto shrink-0">
           {SERUMS.map((item) => {
             const isSelected = item.id === serum.id;
             return (
@@ -80,10 +73,10 @@ export const ProductDetailDrawer: React.FC<ProductDetailDrawerProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSerum(item)}
-                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-1 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'bg-white text-zinc-900 shadow-xs'
-                    : 'text-zinc-600 hover:text-zinc-900'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'text-[#6E6E73] hover:text-[#1D1D1F] bg-white/70'
                 }`}
               >
                 {item.shortName.replace(' Serum', '').replace(' — Spot Clear', '')}
@@ -94,126 +87,105 @@ export const ProductDetailDrawer: React.FC<ProductDetailDrawerProps> = ({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
-          {/* Studio Bottle Frame */}
-          <div className="bg-white border border-zinc-900/8 rounded-xl p-6 flex items-center justify-center min-h-[260px]">
+          <div className="bg-[#F5F5F7] rounded-[18px] p-6 flex items-center justify-center min-h-[240px]">
             {!imageError ? (
               <img
                 src={serum.image}
                 alt={serum.fullName}
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}
-                className="max-h-[240px] w-auto object-contain"
+                className="max-h-[220px] w-auto object-contain"
               />
             ) : (
               <div className="text-center py-10">
-                <p className="font-editorial text-2xl text-zinc-900">{serum.shortName}</p>
-                <p className="text-xs text-zinc-500 mt-1">{serum.volume}</p>
+                <p className="text-xl font-semibold text-[#1D1D1F]">{serum.shortName}</p>
+                <p className="text-xs text-[#6E6E73] mt-1">{serum.volume}</p>
               </div>
             )}
           </div>
 
-          {/* Title & Price */}
           <div>
-            <div className="flex items-center gap-2 text-xs text-zinc-500 mb-1.5">
-              <span>{serum.categoryLabel}</span>
-              <span aria-hidden="true">·</span>
-              <span>{serum.activeConcentration}</span>
-              <span aria-hidden="true">·</span>
-              <span>{serum.volume}</span>
-            </div>
+            <p className="text-xs font-medium text-[#6E6E73] mb-1">
+              {serum.categoryLabel} · {serum.activeConcentration} · {serum.volume}
+            </p>
 
             <div className="flex items-start justify-between gap-4">
               <h2
                 id="drawer-product-title"
-                className="font-editorial text-3xl font-medium text-zinc-900 leading-tight"
+                className="text-2xl font-semibold tracking-[-0.02em] text-[#1D1D1F] leading-tight"
               >
                 {serum.shortName}
               </h2>
-              <div className="text-right shrink-0">
-                <span className="font-mono text-2xl font-medium tabular-nums text-zinc-900">
-                  ₹{serum.priceInr}
-                </span>
-                <span className="block text-[11px] text-zinc-500">INR</span>
-              </div>
+              <span className="font-mono text-xl font-semibold tabular-nums text-[#1D1D1F] shrink-0">
+                ₹{serum.priceInr}
+              </span>
             </div>
 
-            <p className="text-xs text-zinc-500 mt-2">{serum.fullName}</p>
+            <p className="text-xs text-[#6E6E73] mt-2">{serum.fullName}</p>
           </div>
 
-          {/* Description */}
-          <p className="text-sm leading-relaxed text-zinc-700">{serum.description}</p>
+          <p className="text-sm leading-relaxed text-[#1D1D1F]/85">{serum.description}</p>
 
-          {/* Key Formulation Highlights */}
-          <div className="border-t border-zinc-900/8 pt-5 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-              Formulation Highlights
-            </h3>
-            <div className="space-y-3">
-              {serum.highlights.map((item) => (
-                <div key={item.title} className="bg-white border border-zinc-900/6 rounded-lg p-4">
-                  <p className="text-sm font-semibold text-zinc-900">{item.title}</p>
-                  <p className="text-xs leading-relaxed text-zinc-600 mt-1">{item.detail}</p>
-                </div>
-              ))}
-            </div>
+          <div className="border-t border-black/8 pt-5 space-y-3">
+            <h3 className="text-xs font-semibold text-[#1D1D1F]">Highlights</h3>
+            {serum.highlights.map((item) => (
+              <div key={item.title} className="bg-[#F5F5F7] rounded-xl p-4">
+                <p className="text-xs font-semibold text-[#1D1D1F]">{item.title}</p>
+                <p className="text-xs leading-relaxed text-[#6E6E73] mt-1">{item.detail}</p>
+              </div>
+            ))}
           </div>
 
-          {/* Clinical Specifications Table */}
-          <div className="border-t border-zinc-900/8 pt-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">
-              Product Specifications
-            </h3>
-            <dl className="divide-y divide-zinc-900/8 border-y border-zinc-900/8 text-xs">
+          <div className="border-t border-black/8 pt-5">
+            <h3 className="text-xs font-semibold text-[#1D1D1F] mb-3">Specifications</h3>
+            <dl className="divide-y divide-black/6 border-y border-black/6 text-xs">
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-zinc-500">Skin Type</dt>
-                <dd className="text-zinc-900 font-medium text-right">{serum.skinTypes}</dd>
+                <dt className="text-[#6E6E73]">Skin Type</dt>
+                <dd className="text-[#1D1D1F] font-medium text-right">{serum.skinTypes}</dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-zinc-500">Texture &amp; Finish</dt>
-                <dd className="text-zinc-900 font-medium text-right">{serum.textureFinish}</dd>
+                <dt className="text-[#6E6E73]">Texture</dt>
+                <dd className="text-[#1D1D1F] font-medium text-right">{serum.textureFinish}</dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-zinc-500">Free From</dt>
-                <dd className="text-zinc-900 font-medium text-right">
+                <dt className="text-[#6E6E73]">Free From</dt>
+                <dd className="text-[#1D1D1F] font-medium text-right">
                   {serum.freeFrom.join(' · ')}
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-zinc-500">Volume / Weight</dt>
-                <dd className="font-mono tabular-nums text-zinc-900 text-right">
+                <dt className="text-[#6E6E73]">Volume / Weight</dt>
+                <dd className="font-mono tabular-nums text-[#1D1D1F] text-right">
                   {serum.volume} / {serum.weight}
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-zinc-500">ASIN / MPN</dt>
-                <dd className="font-mono tabular-nums text-zinc-900 text-right">
+                <dt className="text-[#6E6E73]">ASIN / MPN</dt>
+                <dd className="font-mono tabular-nums text-[#1D1D1F] text-right">
                   {serum.asin} · {serum.mpn}
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-zinc-500">Country of Origin</dt>
-                <dd className="text-zinc-900 font-medium text-right">India (Delhi Mayapuri)</dd>
+                <dt className="text-[#6E6E73]">Origin</dt>
+                <dd className="text-[#1D1D1F] font-medium text-right">India (Delhi Mayapuri)</dd>
               </div>
             </dl>
           </div>
 
-          {/* How to Use */}
-          <div className="border-t border-zinc-900/8 pt-5 pb-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">
-              How to Apply
-            </h3>
-            <p className="text-xs leading-relaxed text-zinc-700">{serum.usageSteps}</p>
-            <p className="text-[11px] text-zinc-500 mt-2">
-              Indications: {serum.indications} · For External Use Only.
+          <div className="border-t border-black/8 pt-5 pb-2">
+            <h3 className="text-xs font-semibold text-[#1D1D1F] mb-1.5">How to Apply</h3>
+            <p className="text-xs leading-relaxed text-[#6E6E73]">{serum.usageSteps}</p>
+            <p className="text-[11px] text-[#6E6E73] mt-2">
+              {serum.indications} · For External Use Only.
             </p>
           </div>
         </div>
 
-        {/* Sticky Purchase Bar */}
-        <div className="px-6 py-4 bg-white border-t border-zinc-900/10 flex items-center justify-between gap-4 shrink-0">
+        {/* Sticky Purchase Footer */}
+        <div className="px-6 py-4 bg-white/95 backdrop-blur-xl border-t border-black/8 flex items-center justify-between gap-4 shrink-0">
           <div>
-            <span className="block text-xs text-zinc-500">Direct Amazon India Listing</span>
-            <span className="font-mono text-lg font-semibold tabular-nums text-zinc-900">
+            <span className="block text-[11px] text-[#6E6E73]">Amazon India Listing</span>
+            <span className="font-mono text-lg font-semibold tabular-nums text-[#1D1D1F]">
               ₹{serum.priceInr} INR
             </span>
           </div>
@@ -222,10 +194,9 @@ export const ProductDetailDrawer: React.FC<ProductDetailDrawerProps> = ({
             href={serum.amazonUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-zinc-900 hover:bg-[#D11D6D] transition-colors duration-200 rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D11D6D]"
+            className="inline-flex items-center px-5 py-2.5 text-xs font-medium text-white bg-[#0071E3] hover:bg-[#0077ED] transition-colors rounded-full whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
           >
-            <span>Buy on Amazon</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            Buy on Amazon
           </a>
         </div>
       </div>

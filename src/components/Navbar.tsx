@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { AppRoute } from '../utils/router';
 import { HuaLogoMark } from './HuaLogo';
 
@@ -26,16 +26,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF9F7]/92 backdrop-blur-md border-b border-zinc-900/8">
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/8">
+      <div className="max-w-[1040px] mx-auto px-6 h-12 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="/home"
           onClick={(e) => handleLinkClick(e, '/home')}
-          className="flex items-center gap-2.5 text-zinc-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D11D6D]"
+          className="flex items-center gap-2 text-[#1D1D1F] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071E3]"
         >
-          <HuaLogoMark className="w-5 h-5 shrink-0" />
-          <span className="font-editorial text-xl font-semibold tracking-tight">
+          <HuaLogoMark className="w-4 h-4 shrink-0" />
+          <span className="text-[14px] font-semibold tracking-[-0.015em]">
             HUA Beauty Care
           </span>
         </a>
@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
         {/* Zone 2: 5 Clean Single-Line Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600"
+          className="hidden md:flex items-center gap-7 text-[12px] font-normal text-[#1D1D1F]/75"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = currentRoute === item.route;
@@ -53,10 +53,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 href={item.route}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 ${
+                className={`transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'text-zinc-900 underline decoration-[#D11D6D] decoration-2'
-                    : 'hover:text-zinc-900 hover:underline'
+                    ? 'text-[#1D1D1F] font-medium'
+                    : 'hover:text-[#1D1D1F]'
                 }`}
               >
                 {item.label}
@@ -65,15 +65,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action + Mobile Menu Toggle */}
+        {/* Zone 3: 1 Primary Action + Mobile Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="/products"
             onClick={(e) => handleLinkClick(e, '/products')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tracking-wide text-white bg-zinc-900 hover:bg-[#D11D6D] transition-colors duration-200 rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D11D6D]"
+            className="inline-flex items-center px-3.5 py-1 text-[12px] font-medium text-white bg-[#0071E3] hover:bg-[#0077ED] transition-colors duration-150 rounded-full whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
           >
-            <span>Shop Serums</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            Shop
           </a>
 
           <button
@@ -81,12 +80,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden p-2 text-zinc-700 hover:text-zinc-900 rounded-md transition-colors cursor-pointer"
+            className="md:hidden p-1.5 text-[#1D1D1F] rounded-md transition-colors cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
+              <X className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -96,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-zinc-900/8 bg-[#FAF9F7] px-6 py-3 flex flex-col gap-1"
+          className="md:hidden border-t border-black/8 bg-white/95 backdrop-blur-xl px-6 py-3 flex flex-col gap-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = currentRoute === item.route;
@@ -106,8 +105,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 href={item.route}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`py-2.5 text-sm font-medium rounded-md transition-colors ${
-                  isActive ? 'text-[#D11D6D]' : 'text-zinc-700 hover:text-zinc-900'
+                className={`py-2 text-sm transition-colors ${
+                  isActive
+                    ? 'text-[#0071E3] font-medium'
+                    : 'text-[#1D1D1F]/80 hover:text-[#1D1D1F]'
                 }`}
               >
                 {item.label}

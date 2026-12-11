@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { FormulationStudio } from '../components/FormulationStudio';
 import { SERUMS, SerumProduct } from '../data/serums';
 
@@ -9,28 +9,28 @@ interface KnowledgePageProps {
 
 const APPLICATION_STEPS = [
   {
-    step: '01.',
+    step: '01',
     title: 'Cleanse Gently',
     detail:
-      'Wash face with a mild, non-stripping cleanser and pat skin lightly with a clean towel until slightly damp or dry.',
+      'Wash face with a mild cleanser and pat skin lightly with a clean towel before application.',
   },
   {
-    step: '02.',
+    step: '02',
     title: 'Dispense 2–3 Drops',
     detail:
-      'Use the calibrated glass pipette to apply a few measured drops directly onto cheeks, forehead, or targeted post-blemish spots.',
+      'Use the calibrated glass pipette to place measured drops onto cheeks, forehead, or targeted marks.',
   },
   {
-    step: '03.',
+    step: '03',
     title: 'Allow Rapid Absorption',
     detail:
-      'Press gently into skin until the water-light, non-greasy liquid absorbs cleanly without sticky residue.',
+      'Press gently into skin until the water-light, non-greasy liquid absorbs without sticky residue.',
   },
   {
-    step: '04.',
+    step: '04',
     title: 'Seal & Protect',
     detail:
-      'Follow with your daily moisturiser both morning and night, and finish morning routines with broad-spectrum sunscreen.',
+      'Follow with daily moisturiser morning and night, and finish morning routines with sunscreen.',
   },
 ];
 
@@ -42,30 +42,30 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({ onSelectSerum }) =
 
   return (
     <>
-      <section className="pt-12 pb-12 border-b border-zinc-900/8 bg-white">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <p className="text-xs font-medium text-zinc-500 mb-2">
+      <section className="pt-14 pb-12 bg-white border-b border-black/6">
+        <div className="max-w-[1040px] mx-auto px-6">
+          <p className="text-xs font-medium text-[#6E6E73] mb-2">
             Ingredient Science &amp; Usage Library
           </p>
           <h1
-            className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight text-zinc-900 mb-4"
+            className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1D1D1F] mb-3"
             style={{ textWrap: 'balance' }}
           >
-            Skincare Knowledge
+            Skincare Knowledge.
           </h1>
-          <p className="text-sm sm:text-base text-zinc-600 max-w-2xl leading-relaxed">
+          <p className="text-base text-[#6E6E73] max-w-2xl leading-relaxed">
             Understand how each active concentration works, when to layer morning versus evening
-            serums, and how to match a formula to your specific skin concern.
+            serums, and how to match a formula to your skin concern.
           </p>
         </div>
       </section>
 
       {/* Active Ingredient Explorer */}
-      <section className="py-16 border-b border-zinc-900/8">
-        <div className="max-w-[1200px] mx-auto px-6">
+      <section className="py-16 bg-[#F5F5F7]">
+        <div className="max-w-[1040px] mx-auto px-6">
           <div className="mb-8">
-            <p className="text-xs font-medium text-zinc-500 mb-1.5">Active Deep Dive</p>
-            <h2 className="font-editorial text-3xl font-medium text-zinc-900">
+            <p className="text-xs font-medium text-[#6E6E73] mb-1">Active Deep Dive</p>
+            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
               How each formulation works.
             </h2>
           </div>
@@ -80,32 +80,31 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({ onSelectSerum }) =
                     type="button"
                     onClick={() => setSelectedId(serum.id)}
                     aria-pressed={isSelected}
-                    className={`w-full text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`w-full text-left px-4 py-3.5 rounded-[14px] transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? 'bg-white border-zinc-900 text-zinc-900 shadow-xs'
-                        : 'bg-[#F3F1ED]/60 border-zinc-900/8 text-zinc-700 hover:bg-white'
+                        ? 'bg-[#1D1D1F] text-white'
+                        : 'bg-white text-[#1D1D1F] hover:bg-white/80'
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="block text-xs font-mono text-zinc-500">
+                      <span
+                        className={`block text-[11px] font-mono ${
+                          isSelected ? 'text-white/70' : 'text-[#6E6E73]'
+                        }`}
+                      >
                         {serum.code} · {serum.activeConcentration}
                       </span>
                       <span className="block text-sm font-semibold truncate mt-0.5">
                         {serum.shortName}
                       </span>
                     </div>
-                    <span
-                      className="w-3 h-1 rounded-xs shrink-0"
-                      style={{ backgroundColor: serum.bandColor }}
-                      aria-hidden="true"
-                    />
                   </button>
                 );
               })}
             </div>
 
-            <div className="lg:col-span-8 bg-white border border-zinc-900/8 rounded-xl p-6 sm:p-8">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 border-b border-zinc-900/8">
+            <div className="lg:col-span-8 bg-white rounded-[20px] p-6 sm:p-8">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 border-b border-black/6">
                 <div className="md:col-span-4 flex items-center justify-center bg-white h-48">
                   <img
                     src={activeSerum.image}
@@ -115,52 +114,52 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({ onSelectSerum }) =
                   />
                 </div>
                 <div className="md:col-span-8">
-                  <p className="text-xs font-medium text-zinc-500 mb-1">
+                  <p className="text-xs font-medium text-[#6E6E73] mb-1">
                     {activeSerum.categoryLabel} · {activeSerum.activeConcentration}
                   </p>
-                  <h3 className="font-editorial text-2xl sm:text-3xl font-medium text-zinc-900 mb-2">
+                  <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#1D1D1F] mb-2">
                     {activeSerum.shortName}
                   </h3>
-                  <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                  <p className="text-sm text-[#6E6E73] leading-relaxed mb-5">
                     {activeSerum.description}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => onSelectSerum(activeSerum)}
-                      className="px-4 py-2 text-xs font-medium text-zinc-800 bg-[#F3F1ED] hover:bg-zinc-200/80 rounded-md cursor-pointer"
-                    >
-                      Inspect Full Specs
-                    </button>
+                  <div className="flex flex-wrap items-center gap-4">
                     <a
                       href={activeSerum.amazonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-zinc-900 hover:bg-[#D11D6D] transition-colors rounded-md"
+                      className="inline-flex items-center px-4 py-2 text-xs font-medium text-white bg-[#0071E3] hover:bg-[#0077ED] transition-colors rounded-full"
                     >
-                      <span>View on Amazon</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      View on Amazon
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => onSelectSerum(activeSerum)}
+                      className="inline-flex items-center gap-0.5 text-xs font-medium text-[#0066CC] hover:underline underline-offset-4 cursor-pointer"
+                    >
+                      <span>Inspect full specs</span>
+                      <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
               </div>
 
               <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
                 <div>
-                  <h4 className="font-semibold text-zinc-900 mb-1.5">Target Indications</h4>
-                  <p className="text-zinc-600 leading-relaxed">{activeSerum.indications}</p>
+                  <h4 className="font-semibold text-[#1D1D1F] mb-1">Target Indications</h4>
+                  <p className="text-[#6E6E73] leading-relaxed">{activeSerum.indications}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-zinc-900 mb-1.5">Recommended Application</h4>
-                  <p className="text-zinc-600 leading-relaxed">{activeSerum.usageSteps}</p>
+                  <h4 className="font-semibold text-[#1D1D1F] mb-1">Recommended Application</h4>
+                  <p className="text-[#6E6E73] leading-relaxed">{activeSerum.usageSteps}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-zinc-900 mb-1.5">Compatible Skin Types</h4>
-                  <p className="text-zinc-600 leading-relaxed">{activeSerum.skinTypes}</p>
+                  <h4 className="font-semibold text-[#1D1D1F] mb-1">Compatible Skin Types</h4>
+                  <p className="text-[#6E6E73] leading-relaxed">{activeSerum.skinTypes}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-zinc-900 mb-1.5">Formulation Profile</h4>
-                  <p className="text-zinc-600 leading-relaxed">
+                  <h4 className="font-semibold text-[#1D1D1F] mb-1">Formulation Profile</h4>
+                  <p className="text-[#6E6E73] leading-relaxed">
                     {activeSerum.textureFinish} · {activeSerum.freeFrom.join(' · ')}
                   </p>
                 </div>
@@ -170,32 +169,29 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({ onSelectSerum }) =
         </div>
       </section>
 
-      {/* Interactive AM/PM Routine Builder */}
       <FormulationStudio
         activeTab={studioTab}
         onTabChange={setStudioTab}
         onSelectSerum={onSelectSerum}
       />
 
-      {/* 4-Step Application Protocol */}
-      <section className="py-16 border-b border-zinc-900/8">
-        <div className="max-w-[1200px] mx-auto px-6">
+      <section className="py-16 bg-[#F5F5F7]">
+        <div className="max-w-[1040px] mx-auto px-6">
           <div className="mb-8">
-            <p className="text-xs font-medium text-zinc-500 mb-1.5">Daily Protocol</p>
-            <h2 className="font-editorial text-3xl font-medium text-zinc-900">
+            <p className="text-xs font-medium text-[#6E6E73] mb-1">Daily Protocol</p>
+            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
               Four-step dropper application.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {APPLICATION_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="bg-white border border-zinc-900/8 rounded-xl p-6"
-              >
-                <span className="font-mono text-xs tabular-nums text-zinc-500">{item.step}</span>
-                <h3 className="text-base font-semibold text-zinc-900 mt-2 mb-2">{item.title}</h3>
-                <p className="text-xs leading-relaxed text-zinc-600">{item.detail}</p>
+              <div key={item.step} className="bg-white rounded-[18px] p-6">
+                <span className="font-mono text-xs tabular-nums text-[#6E6E73]">{item.step}</span>
+                <h3 className="text-base font-semibold text-[#1D1D1F] mt-2 mb-2 tracking-[-0.01em]">
+                  {item.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[#6E6E73]">{item.detail}</p>
               </div>
             ))}
           </div>

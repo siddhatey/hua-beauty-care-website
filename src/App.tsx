@@ -16,7 +16,7 @@ export default function App() {
   const [studioTab, setStudioTab] = useState<'routine' | 'compare'>('compare');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#18181B]">
+    <div className="min-h-screen flex flex-col bg-white text-[#1D1D1F]">
       <Navbar currentRoute={route} onNavigate={navigate} />
 
       <main className="flex-1">
