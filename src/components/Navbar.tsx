@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AppRoute } from '../utils/router';
-import { HuaLogoMark } from './HuaLogo';
+import { HuaLogo } from './HuaLogo';
 
 interface NavbarProps {
   currentRoute: AppRoute;
@@ -27,17 +27,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/8">
-      <div className="max-w-[1040px] mx-auto px-6 h-12 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      <div className="max-w-[1040px] mx-auto px-6 h-14 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Logo */}
         <a
           href="/home"
           onClick={(e) => handleLinkClick(e, '/home')}
-          className="flex items-center gap-2 text-[#1D1D1F] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071E3]"
+          aria-label="Hua Beauty Care Home"
+          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071E3]"
         >
-          <HuaLogoMark className="w-4 h-4 shrink-0" />
-          <span className="text-[14px] font-semibold tracking-[-0.015em]">
-            HUA Beauty Care
-          </span>
+          <HuaLogo className="h-11 w-auto" />
         </a>
 
         {/* Zone 2: 5 Clean Single-Line Nav Links */}

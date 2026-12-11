@@ -175,9 +175,7 @@ export const ProductDetailDrawer: React.FC<ProductDetailDrawerProps> = ({
           <div className="border-t border-black/8 pt-5 pb-2">
             <h3 className="text-xs font-semibold text-[#1D1D1F] mb-1.5">How to Apply</h3>
             <p className="text-xs leading-relaxed text-[#6E6E73]">{serum.usageSteps}</p>
-            <p className="text-[11px] text-[#6E6E73] mt-2">
-              {serum.indications} · For External Use Only.
-            </p>
+            <p className="text-[11px] text-[#6E6E73] mt-2">{serum.indications}</p>
           </div>
         </div>
 
