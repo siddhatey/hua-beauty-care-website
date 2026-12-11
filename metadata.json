@@ -1,0 +1,6 @@
+{
+  "name": "Hua Beauty Care — Clinical Skincare Serums",
+  "description": "Minimalist clinical skincare serums by Hua Beauty Care. Five targeted 30 ml precision dropper formulations for brightening, dark spots, and oil control on Amazon India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
